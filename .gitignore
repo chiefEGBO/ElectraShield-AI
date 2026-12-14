@@ -44,3 +44,12 @@ htmlcov/
 # Existing organiser exclusions
 # Concept Note/
 # Logos/
+
+@"
+
+# Local project archives and backups
+ElectraShield_Current_Code*.zip
+ElectraShield_Replacement_Files/
+ElectraShield_Replacement_Files*.zip
+electrashield_backup.dump
+"@ | Add-Content .gitignore

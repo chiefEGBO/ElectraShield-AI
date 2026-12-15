@@ -553,7 +553,7 @@ A production implementation would require additional work, including:
 Automated response capabilities should operate within clearly defined authorisation boundaries, with appropriate analyst oversight and accountability.
 
 
-## 15. Project Information
+## 14. Project Information
 
 **Project:** ElectraShield AI  
 **Focus:** Electoral Cybersecurity and Resilience  

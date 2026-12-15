@@ -203,7 +203,13 @@ def create_response_action(
             db,
             incident_id,
             created_by,
-            f"{action_type.replace('_', ' ').title()} initiated for {target_identifier}.",
+            (
+    f"RESPONSE ACTION CREATED: "
+    f"Action ID {response_action.id}, "
+    f"type {action_type}, "
+    f"target {target_identifier}. "
+    f"Reason: {reason}."
+),
         )
 
         record_audit_event(

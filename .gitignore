@@ -1,24 +1,34 @@
-# #concept note
-# Concept Note/
-
-# #logos
-# Logos/# Python
+# Python
 __pycache__/
 *.py[cod]
 *.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
 
 # Virtual environments
 .venv/
 venv/
 env/
 
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Testing and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -27,29 +37,7 @@ env/
 data/generated/
 data/processed/
 
-# Logs
-*.log
-logs/
-
-# IDE and operating system
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# Coverage
-.coverage
-htmlcov/
-
-# Existing organiser exclusions
-# Concept Note/
-# Logos/
-
-@"
-
-# Local project archives and backups
-ElectraShield_Current_Code*.zip
-ElectraShield_Replacement_Files/
-ElectraShield_Replacement_Files*.zip
-electrashield_backup.dump
-"@ | Add-Content .gitignore
+# Local archives and backups
+*.zip
+*.dump
+*.bak

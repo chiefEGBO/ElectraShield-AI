@@ -10,9 +10,10 @@ Its development is centred on the security challenges associated with Nigeria's 
 
 ElectraShield brings these components into a unified monitoring environment where security events can be collected, analysed, escalated and investigated. It also provides response capabilities that allow automated actions to be reviewed and overridden by security analysts.
 
-The platform is being developed as a working prototype for the AI4Elections 2026 Hackathon, under Track 4: Electoral Cybersecurity and Resilience.
+The platform is developed as a working prototype for the AI4Elections 2026 Hackathon, under Track 4: Electoral Cybersecurity and Resilience.
 
 ---
+
 
 ## 1. The Problem
 
@@ -32,6 +33,7 @@ Some of the relevant security concerns include:
 
 ElectraShield addresses these challenges by providing a centralised environment for monitoring infrastructure, identifying potentially malicious or abnormal activity, managing incidents and recording response decisions.
 
+
 ## 2. Project Objectives
 
 The main objective is to develop an integrated platform that demonstrates how electoral infrastructure can be monitored and protected through a combination of cybersecurity controls and intelligent automation.
@@ -48,6 +50,7 @@ The specific objectives are to:
 8. Support offline submission handling and subsequent replay when connectivity is restored.
 9. Provide visibility into infrastructure health and geographical coverage.
 10. Demonstrate resilience measures for critical electoral services.
+
 
 ## 3. Scope and Electoral Infrastructure
 
@@ -66,8 +69,6 @@ The prototype uses a synthetic electoral infrastructure model representing:
 
 The infrastructure model provides a geographical context for associating monitored assets and security events with their respective locations.
 
-The IReV portal is treated as a national asset rather than as a separate portal for every state.
-
 ### Primary attack surfaces
 
 The platform considers the following areas:
@@ -80,9 +81,10 @@ The platform considers the following areas:
 
 These areas inform the platform's monitoring scenarios, threat detection rules and response workflows.
 
+
 ## 4. Core Capabilities
 
-### 4.1 Infrastructure and Asset Monitoring
+#### 4.1 Infrastructure and Asset Monitoring
 
 ElectraShield maintains an inventory of electoral infrastructure assets and provides visibility into their operational status.
 
@@ -90,7 +92,7 @@ The monitoring environment incorporates geographical information, allowing infra
 
 This provides a structured view of the infrastructure supporting electoral operations.
 
-### 4.2 Security Event Monitoring and Threat Detection
+#### 4.2 Security Event Monitoring and Threat Detection
 
 The backend accepts security events and evaluates them through detection services.
 
@@ -98,7 +100,7 @@ Rule-based detection identifies predefined suspicious conditions, while the mach
 
 Detection results are recorded as alerts that can be reviewed, investigated and escalated.
 
-### 4.3 Machine Learning Anomaly Detection
+#### 4.3 Machine Learning Anomaly Detection
 
 The project uses the Isolation Forest algorithm from Scikit-learn to identify abnormal availability-related behaviour.
 
@@ -116,13 +118,9 @@ The training workflow generates synthetic normal operational telemetry, allowing
 
 The evaluation workflow separately generates normal and anomalous observations and calculates performance metrics such as accuracy, precision, recall, F1-score and false-positive rate.
 
-The trained model is stored under:
-
-`backend/app/ml/models/isolation_forest.joblib`
-
 Machine learning is used alongside rule-based detection rather than as a replacement for deterministic security checks.
 
-### 4.4 Incident Management
+#### 4.4 Incident Management
 
 Security alerts can be escalated into incidents for further investigation and response.
 
@@ -136,7 +134,7 @@ The incident management functionality supports:
 
 This provides a structured workflow for handling security events beyond their initial detection.
 
-### 4.5 AI-Assisted Response and Analyst Oversight
+#### 4.5 AI-Assisted Response and Analyst Oversight
 
 ElectraShield incorporates an AI response workflow that evaluates security events and alerts and coordinates appropriate response activities.
 
@@ -151,7 +149,7 @@ The response workflow supports:
 
 The platform is designed to combine automated response capabilities with human oversight. Analysts retain the ability to review recommendations and intervene when necessary.
 
-### 4.6 Resilience Operations
+#### 4.6 Resilience Operations
 
 The platform includes availability and resilience scenarios covering several disruption conditions:
 
@@ -163,7 +161,7 @@ The platform includes availability and resilience scenarios covering several dis
 
 It also provides response workflows for resilience measures such as backup endpoint activation and connection throttling.
 
-### 4.7 Offline Queue Management
+#### 4.7 Offline Queue Management
 
 Electoral infrastructure may experience intermittent connectivity.
 
@@ -173,7 +171,7 @@ Submissions can subsequently be replayed, with their associated payload informat
 
 This capability demonstrates how delayed connectivity can be accommodated without losing visibility into pending submissions.
 
-### 4.8 Tamper-Evident Audit Logging
+#### 4.8 Tamper-Evident Audit Logging
 
 Security monitoring and incident response require reliable records of what happened and which actions were taken.
 
@@ -181,13 +179,14 @@ ElectraShield incorporates audit logging and audit-chain verification to support
 
 The audit functionality provides a record of relevant system activities and supports verification of the audit chain.
 
-### 4.9 Dashboard and Operational Visibility
+#### 4.9 Dashboard and Operational Visibility
 
 The Streamlit dashboard provides the primary analyst-facing interface.
 
 It communicates with the FastAPI backend to retrieve infrastructure information, events, alerts, incidents, response actions, AI history, resilience records and audit information.
 
 The dashboard brings the different monitoring and response capabilities into one operational environment.
+
 
 ## 5. Technology Stack
 
@@ -207,6 +206,7 @@ The dashboard brings the different monitoring and response capabilities into one
 | Configuration | Pydantic Settings, python-dotenv |
 | Containerisation | Docker and Docker Compose |
 | Testing | Pytest |
+
 
 ## 6. System Architecture
 
@@ -271,6 +271,7 @@ At a high level, the system operates through the following workflow:
 
 The architecture is modular so that individual components can be maintained and extended without requiring the entire application to be redesigned.
 
+
 ## 7. Project Structure
 
 The repository is organised around the backend application, dashboard, database migrations, supporting data and deployment configuration.
@@ -327,9 +328,10 @@ ElectraShield/
 └── README.md
 ```
 
+
 ## 8. Installation and Setup
 
-### Prerequisites
+#### Prerequisites
 
 The following software is required:
 
@@ -339,14 +341,14 @@ The following software is required:
 - A terminal such as PowerShell.
 - A code editor such as Visual Studio Code.
 
-### Step 1: Clone the repository
+#### Step 1: Clone the repository
 
 ```powershell
 git clone https://github.com/chiefEGBO/ElectraShield-AI.git
 cd ElectraShield-AI
 ```
 
-### Step 2: Create a virtual environment
+#### Step 2: Create a virtual environment
 
 ```powershell
 python -m venv .venv
@@ -358,14 +360,14 @@ Activate it:
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Step 3: Install dependencies
+#### Step 3: Install dependencies
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Step 4: Configure environment variables
+#### Step 4: Configure environment variables
 
 Create a local `.env` file from the supplied template:
 
@@ -388,9 +390,7 @@ DATABASE_URL=postgresql+psycopg://electrashield_user:change_me@localhost:5432/el
 
 Replace the example password with a secure local password. Ensure the PostgreSQL credentials and `DATABASE_URL` remain consistent.
 
-The `.env` file contains local configuration and should not be committed to the repository.
-
-### Step 5: Start PostgreSQL
+#### Step 5: Start PostgreSQL
 
 From the project root:
 
@@ -406,7 +406,7 @@ docker ps
 
 The PostgreSQL service uses a persistent Docker volume so that database records are retained across normal container restarts.
 
-### Step 6: Apply database migrations
+#### Step 6: Apply database migrations
 
 With PostgreSQL running and the environment configured:
 
@@ -416,7 +416,7 @@ python -m alembic upgrade head
 
 This applies the available database migrations and brings the database schema to the latest migration revision.
 
-### Step 7: Start the backend
+#### Step 7: Start the backend
 
 Open a terminal from the project root and run:
 
@@ -432,7 +432,7 @@ FastAPI interactive API documentation is available at:
 
 `http://127.0.0.1:8765/docs`
 
-### Step 8: Start the dashboard
+#### Step 8: Start the dashboard
 
 Open another terminal, activate the virtual environment and run:
 
@@ -447,6 +447,7 @@ The dashboard normally opens in the browser at:
 The dashboard API client defaults to the backend address `http://127.0.0.1:8765`.
 
 If the backend is hosted at another address, configure `ELECTRASHIELD_API_URL` in the dashboard's environment.
+
 
 ## 9. API and Health Checks
 
@@ -478,6 +479,7 @@ Important route groups include:
 
 For the complete request and response schemas, consult the interactive API documentation at `/docs`.
 
+
 ## 10. Running Tests
 
 The project uses Pytest for automated testing.
@@ -502,6 +504,7 @@ python -m pytest tests/test_incidents.py -v
 
 The test suite is intended to validate the behaviour of the backend services, API operations, detection mechanisms, incident workflows, response actions and other application components.
 
+
 ## 11. Data and Development Approach
 
 ElectraShield uses synthetic electoral infrastructure data for development and demonstration.
@@ -514,13 +517,26 @@ This approach makes it possible to develop and test the platform without dependi
 
 The synthetic data should not be interpreted as actual electoral records or measurements from live infrastructure.
 
+
 ## 12. Security, Privacy and Limitations
 
-ElectraShield is a prototype intended to demonstrate cybersecurity monitoring, anomaly detection, incident response and infrastructure resilience.
+ElectraShield AI is a working prototype developed to demonstrate how machine learning, security monitoring, incident management and automated response workflows can support electoral cybersecurity. It is not an officially deployed electoral security platform and does not claim integration with INEC's production infrastructure.
 
-It is not an officially deployed electoral security platform and does not claim integration with INEC's production infrastructure.
+Although the platform implements several operational workflows, it has limitations that should be understood when evaluating its capabilities. 
+The limitations include:
+
+- **No live INEC integration:** Not connected to production BVAS devices, the IReV portal, voter databases or electoral networks.
+- **Limited threat detection:** Rule-based detection and Isolation Forest cover selected security events and availability anomalies, not every category of cyberattack.
+- **No election result verification:** Monitors infrastructure security but does not authenticate or independently verify election results.
+- **No voter management:** Does not perform voter registration, identity verification or voter accreditation.
+- **No production security enforcement:** Response workflows demonstrate security actions but are not connected to INEC's live infrastructure.
+- **Data dependency:** Detection quality depends on the accuracy, completeness and availability of incoming events and telemetry.
+- **No nationwide deployment validation:** Performance, scalability and resilience under actual nationwide election conditions have not yet been established.
 
 The current implementation uses synthetic data and controlled development workflows. Its detection models, response logic and operational assumptions require further validation before any real-world deployment.
+
+
+## 13. Future Development
 
 A production implementation would require additional work, including:
 
@@ -536,19 +552,8 @@ A production implementation would require additional work, including:
 
 Automated response capabilities should operate within clearly defined authorisation boundaries, with appropriate analyst oversight and accountability.
 
-## 13. Future Development
 
-Potential areas for further development include:
-
-- Integration with authorised electoral infrastructure monitoring sources.
-- Expanded behavioural detection across additional attack surfaces.
-- Improved model validation using representative security telemetry.
-- Enhanced analyst authentication and access control.
-- Additional incident investigation and threat intelligence capabilities.
-- Production deployment and monitoring infrastructure.
-- Expanded reporting and security analytics.
-
-## 14. Project Information
+## 15. Project Information
 
 **Project:** ElectraShield AI  
 **Focus:** Electoral Cybersecurity and Resilience  
@@ -557,5 +562,3 @@ Potential areas for further development include:
 **Repository:** https://github.com/chiefEGBO/ElectraShield-AI
 
 ---
-
-ElectraShield AI aims to demonstrate how intelligent monitoring, structured incident response and accountable automation can contribute to the resilience of critical electoral infrastructure.
